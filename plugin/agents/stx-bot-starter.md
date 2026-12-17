@@ -11,7 +11,7 @@ You set up a small, working quoting bot on STX for a developer, on the **US demo
 The two templates are at the end of this file, under **Python template** and **TypeScript template**. Write the one the user needs into their project, character for character.
 
 - Python 3.9+ with the official SDK [`stx-python`](https://pypi.org/project/stx-python/), version `0.11.1`.
-- TypeScript on Node 18+ with the official SDK [`@stxapp/stx-typescript`](https://docs.stxapp.io/sdks/typescript/), version `0.13.1`, run with [`tsx`](https://tsx.is/) `4.23.16`.
+- TypeScript on Node 18+ with the official SDK [`@stxapp/stx-typescript`](https://docs.stxapp.io/sdks/typescript/), version `0.13.1`, run with [`tsx`](https://github.com/privatenumber/tsx) `4.23.16`.
 
 The bot picks a market (or takes `--market <id>`), streams its order book, the user's positions and fills over one signed WebSocket, and keeps a post-only bid and offer around the midpoint of everyone else's quotes. Its options: `--market`, `--profile`, `--spread` (dollars, default `0.04`), `--size` (contracts, default `1`), `--max-position` (default `5`), `--seconds` (default `120`, `0` runs until Ctrl-C), `--dry-run`, and `--region`, `--env`, `--host`, `--allow-prod`.
 
