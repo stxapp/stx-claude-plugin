@@ -1,0 +1,36 @@
+{
+  "name": "stx",
+  "displayName": "STX",
+  "version": "1.0.0",
+  "description": "Read live markets on the STX Prediction Platform, explain prices as implied chances, and build on the STX API with the official SDKs. Read-only market data by default; the bot starter runs on the US demo exchange.",
+  "author": {
+    "name": "STX",
+    "url": "https://stxapp.io"
+  },
+  "homepage": "https://docs.stxapp.io/mcp/",
+  "repository": "https://github.com/stxapp/stx-claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "stx",
+    "prediction-markets",
+    "market-data",
+    "trading-api",
+    "sdk",
+    "mcp"
+  ],
+  "icon": "./assets/stx-logo.png",
+  "documentationUrl": "https://docs.stxapp.io",
+  "supportUrl": "https://help.stxapp.io/contact/",
+  "privacyPolicyUrl": "https://stxapp.io/legal/privacy-policy",
+  "termsOfServiceUrl": "https://stxapp.io/legal/terms-of-use",
+  "network": {
+    "hosts": [
+      "mcp.stxapp.io",
+      "demo.stxapp.io",
+      "docs.stxapp.io",
+      "pypi.org",
+      "files.pythonhosted.org",
+      "registry.npmjs.org"
+    ]
+  }
+}

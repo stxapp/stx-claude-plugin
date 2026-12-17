@@ -1,0 +1,15 @@
+{
+  "name": "stxapp",
+  "owner": {
+    "name": "STX",
+    "url": "https://stxapp.io"
+  },
+  "description": "STX plugins for Claude Code.",
+  "plugins": [
+    {
+      "name": "stx",
+      "source": "./",
+      "description": "Read live markets on the STX Prediction Platform and build on the STX API with the official SDKs."
+    }
+  ]
+}
