@@ -1,8 +1,8 @@
 name: CI
 
-# Offline checks: the plugin validates as Claude Code and the plugin directory read it, the Markdown
-# is clean, every link in it resolves, the production guard blocks what it should, and the bot
-# templates compile. No API key and no calls to an exchange.
+# Offline checks: the plugin in plugin/ validates as Claude Code and the plugin directory read it,
+# the Markdown is clean, every link in it resolves, and the bot templates embedded in the agent
+# install and compile. No API key and no calls to an exchange.
 
 on:
   push:
@@ -21,11 +21,16 @@ jobs:
         with:
           node-version: 22
       - name: Validate the plugin
-        run: npx -y @anthropic-ai/claude-code@2.1.352 plugin validate . --profile directory --strict
+        run: npx -y @anthropic-ai/claude-code@2.1.352 plugin validate plugin --profile directory --strict
+      - name: Validate the marketplace
+        run: npx -y @anthropic-ai/claude-code@2.1.352 plugin validate .
       - name: Check JSON files parse
-        run: for f in .claude-plugin/plugin.json .claude-plugin/marketplace.json .mcp.json hooks/hooks.json; do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" && echo "ok $f"; done
-      - name: Production guard
-        run: sh tests/guard-prod.test.sh
+        run: for f in plugin/.claude-plugin/plugin.json .claude-plugin/marketplace.json plugin/.mcp.json; do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" && echo "ok $f"; done
+      - name: The plugin folder holds only plugin files
+        run: |
+          extra=$(cd plugin && find . -type f | grep -v -E '^\./(\.claude-plugin/(plugin\.json|icon\.png)|\.mcp\.json|README\.md|LICENSE|skills/[^/]+/SKILL\.md|commands/[^/]+\.md|agents/[^/]+\.md)$' || true)
+          if [ -n "$extra" ]; then echo "not allowed in plugin/:"; echo "$extra"; exit 1; fi
+          echo "ok"
 
   markdown:
     runs-on: ubuntu-latest
@@ -42,7 +47,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: lycheeverse/lychee-action@v2.9.0
         with:
-          args: --config lychee.toml --no-progress README.md skills/**/*.md commands/*.md agents/*.md
+          args: --config lychee.toml --no-progress README.md plugin/README.md plugin/skills/**/*.md plugin/commands/*.md plugin/agents/*.md
           fail: true
 
   templates:
@@ -55,15 +60,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Write the templates the agent embeds
+        run: node .github/scripts/extract-templates.mjs "$RUNNER_TEMP/t"
       - name: Python template installs and compiles
-        working-directory: templates/python
+        working-directory: ${{ runner.temp }}/t/python
         run: |
-          pip install -r requirements.txt
+          pip install stx-python==0.11.1
           python -m py_compile stx_quoter.py
           python stx_quoter.py --help
       - name: TypeScript template installs and typechecks
-        working-directory: templates/typescript
+        working-directory: ${{ runner.temp }}/t/typescript
         run: |
-          npm install --no-audit --no-fund
-          npm install --no-save --no-audit --no-fund typescript@5.9.3 @types/node@22
+          npm init -y >/dev/null
+          npm pkg set type=module
+          npm install --no-audit --no-fund @stxapp/stx-typescript@0.13.1
+          npm install --no-audit --no-fund --save-dev tsx@4.23.16 typescript@5.9.3 @types/node@22
           npx tsc --noEmit --strict --module nodenext --target es2022 --skipLibCheck stx_quoter.ts

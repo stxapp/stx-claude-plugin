@@ -6,7 +6,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 const TOOLS = ["search_events", "list_markets", "get_market", "get_orderbook"];
-const servers = JSON.parse(readFileSync(".mcp.json", "utf8")).mcpServers;
+const servers = JSON.parse(readFileSync("plugin/.mcp.json", "utf8")).mcpServers;
 const configured = new URL(servers.stx_us.url);
 // The check's own calls are tagged as a test, not as the plugin.
 const target = new URL(process.env.MCP_URL ?? configured);
@@ -35,7 +35,7 @@ async function rpc(method, params, session) {
   return { body: JSON.parse(data), session: res.headers.get("mcp-session-id") ?? session };
 }
 
-check(configured.searchParams.get("src") === "claude-plugin", `.mcp.json URL ${configured} carries ?src=claude-plugin`);
+check(configured.searchParams.get("src") === "claude-plugin", `plugin/.mcp.json URL ${configured} carries ?src=claude-plugin`);
 
 const init = await rpc("initialize", {
   protocolVersion: "2025-06-18",
@@ -63,8 +63,8 @@ check(extra.length === 0, `no other tools (found: ${extra.join(", ") || "none"})
 
 // Every tool name the skills and commands mention must exist on the server.
 const docs = [
-  ...readdirSync("skills").map((d) => join("skills", d, "SKILL.md")),
-  ...readdirSync("commands").map((f) => join("commands", f)),
+  ...readdirSync("plugin/skills").map((d) => join("plugin/skills", d, "SKILL.md")),
+  ...readdirSync("plugin/commands").map((f) => join("plugin/commands", f)),
 ];
 for (const file of docs) {
   const named = new Set([...readFileSync(file, "utf8").matchAll(/`((?:list|get|search)_[a-z_]+)`/g)].map((m) => m[1]));

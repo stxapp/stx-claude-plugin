@@ -1,14 +1,14 @@
 {
   "name": "stxapp",
   "owner": {
-    "name": "XV Exchange, LLC",
+    "name": "SportsX LLC",
     "url": "https://stxapp.io"
   },
-  "description": "STX Prediction Platform plugins for Claude Code, from XV Exchange, LLC.",
+  "description": "STX Prediction Platform plugins for Claude Code, from SportsX LLC.",
   "plugins": [
     {
       "name": "stx",
-      "source": "./",
+      "source": "./plugin",
       "description": "Read live markets on the STX Prediction Platform and build on the STX API with the official SDKs."
     }
   ]

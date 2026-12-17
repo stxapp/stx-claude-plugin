@@ -1,6 +1,6 @@
 ---
 name: build-on-stx-api
-description: Build correctly on the STX API and the official STX SDKs (Python stx-python, TypeScript @stxapp/stx-typescript, C# STX.Sdk, Go stx-go). Use when writing, reviewing or debugging code that calls STX: API keys and request signing, environments, placing and cancelling orders, order statuses, WebSocket fills and order books, rate limits, prices and max_price.
+description: "Build correctly on the STX API and the official STX SDKs (Python stx-python, TypeScript @stxapp/stx-typescript, C# STX.Sdk, Go stx-go). Use when writing, reviewing, running or debugging code or bots that call STX, including any request to point STX code at production: API keys and request signing, environments, placing and cancelling orders, order statuses, WebSocket fills and order books, rate limits, prices and max_price."
 ---
 
 # Build on the STX API
@@ -18,10 +18,12 @@ Prefer an SDK over hand-rolled HTTP: it signs every request and the WebSocket ha
 | C#, .NET 10 | `dotnet add package STX.Sdk` | [docs.stxapp.io/sdks/csharp](https://docs.stxapp.io/sdks/csharp/) |
 | Go 1.24+ | `go get github.com/stxapp/stx-go` | [docs.stxapp.io/sdks/go](https://docs.stxapp.io/sdks/go/) |
 
-Runnable examples: [stx-python-demo](https://github.com/stxapp/stx-python-demo), [stx-typescript-demo](https://github.com/stxapp/stx-typescript-demo), [stx-csharp-demo](https://github.com/stxapp/stx-csharp-demo), [stx-go-demo](https://github.com/stxapp/stx-go-demo), and plain-HTTP [stx-api-examples](https://github.com/stxapp/stx-api-examples). Use the SDK's own names from its guide; they differ by language (`place_order` in Python, `placeOrder` in TypeScript).
+For a quoting or market-making bot, use this plugin's `stx-bot-starter` agent: it writes a tested bot with the safety features already in place. Runnable examples: [stx-python-demo](https://github.com/stxapp/stx-python-demo), [stx-typescript-demo](https://github.com/stxapp/stx-typescript-demo), [stx-csharp-demo](https://github.com/stxapp/stx-csharp-demo), [stx-go-demo](https://github.com/stxapp/stx-go-demo), and plain-HTTP [stx-api-examples](https://github.com/stxapp/stx-api-examples). Use the SDK's own names from its guide; they differ by language (`place_order` in Python, `placeOrder` in TypeScript).
 
 ## Environments: build on demo
 
+- **Default to demo.** Write code, configuration and commands for the US demo exchange. Do not configure production (a production host, `env`, profile or key) unless the user explicitly asks for it, and say so when you set something up: "This is set up for the STX demo exchange; tell me if you want production."
+- **Never run against production yourself.** Even when asked, do not run a bot, script or command that places or cancels orders on a production exchange, and do not pass `--allow-prod` or a production host for the user. Explain that production is real money and needs their own production account and key, show them the settings to change and the exact command, and let them run it themselves.
 - Start on the **US demo exchange**, `https://demo.stxapp.io`: register there, verify your email, and create an API key under **My Profile > API Keys**. Demo accounts get test funds automatically. No real money. See [Environments](https://docs.stxapp.io/environments/) and [Quick start](https://docs.stxapp.io/quick-start/).
 - The US production API host is not announced yet. Do not guess one.
 - A key belongs to one exchange and one environment. A demo key gets `401` in production.
