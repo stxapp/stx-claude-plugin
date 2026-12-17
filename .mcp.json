@@ -2,7 +2,7 @@
   "mcpServers": {
     "stx_us": {
       "type": "http",
-      "url": "https://mcp.stxapp.io"
+      "url": "https://mcp.stxapp.io/?src=claude-plugin"
     }
   }
 }

@@ -1,8 +1,8 @@
-# STX plugin for Claude
+# STX Prediction Platform plugin for Claude
 
 [![Live](https://github.com/stxapp/stx-claude-plugin/actions/workflows/live.yml/badge.svg)](https://github.com/stxapp/stx-claude-plugin/actions/workflows/live.yml) [![CI](https://github.com/stxapp/stx-claude-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/stxapp/stx-claude-plugin/actions/workflows/ci.yml)
 
-Bring the [STX Prediction Platform](https://stxapp.io) into Claude. Ask about live markets, order books and how a market settles, get prices explained as implied chances, and build on the STX API with the official SDKs, starting from a working quoting bot on the STX demo exchange.
+Bring the [STX Prediction Platform](https://stxapp.io), operated by XV Exchange, LLC, into Claude. Ask about live markets, order books and how a market settles, get prices explained as implied chances, and build on the STX API with the official SDKs, starting from a working quoting bot on the STX demo exchange.
 
 Market data is read-only and needs no STX account or sign-in. Nothing in this plugin can see an STX account, place an order or move money on your behalf; the bot starter only trades on the demo exchange with test funds, using an API key you create.
 
@@ -10,7 +10,7 @@ Market data is read-only and needs no STX account or sign-in. Nothing in this pl
 
 | Component | Name | What it does |
 | --- | --- | --- |
-| MCP server | `stx_us` | Connects Claude to the STX market data server at `https://mcp.stxapp.io` (US markets, read-only, no sign-in): `search_events`, `list_markets`, `get_market`, `get_orderbook`. The same server as the STX connector in Claude's directory. |
+| MCP server | `stx_us` | Connects Claude to the STX market data server at `https://mcp.stxapp.io/?src=claude-plugin` (US markets, read-only, no sign-in): `search_events`, `list_markets`, `get_market`, `get_orderbook`. The same server as the STX connector in Claude's directory. |
 | Skill | `analyze-stx-market` | Reads a market with those tools and explains it: price as an implied chance using the market's `max_price`, spread, depth, recent trades and settlement terms. Never gives investment advice. |
 | Skill | `build-on-stx-api` | Helps you write correct code against the STX API: official SDKs, API keys and request signing, environments, the order lifecycle, WebSocket fills and order books, rate limits, and prices in dollars per contract. Links to [docs.stxapp.io](https://docs.stxapp.io) for everything else. |
 | Command | `/stx:stx-markets <sport, league or team>` | Lists open markets with best bid, best offer and implied chance. |
@@ -54,7 +54,7 @@ It runs on the demo exchange by default. It checks the host its SDK client actua
 
 ## Data and network use
 
-- **Market data:** the `stx_us` MCP server sends the tool calls Claude makes (for example a team name or a market id) to `https://mcp.stxapp.io`, which returns public STX market data. No account, key or personal data is sent.
+- **Market data:** the `stx_us` MCP server sends the tool calls Claude makes (for example a team name or a market id) to `https://mcp.stxapp.io`, which returns public STX market data. No account, key or personal data is sent. The server address carries `?src=claude-plugin` so STX can count how many sessions and tool calls come through this plugin, in aggregate; it identifies no one.
 - **Bot starter:** when you ask it to, the agent installs packages from PyPI or npm and runs the bot, which connects to `https://demo.stxapp.io` with the API key you set up in `~/.stx/credentials`.
 - **Hook:** runs locally in your shell, reads only the command Claude is about to run, and sends nothing anywhere.
 - The plugin collects no analytics and stores nothing outside the bot folder you create.
@@ -74,7 +74,7 @@ STX's privacy policy covers data handled by STX services, including the market d
 
 ## Development
 
-[CI](.github/workflows/ci.yml) validates the plugin, lints the Markdown, checks every link, tests the production guard ([`tests/guard-prod.test.sh`](tests/guard-prod.test.sh)) and compiles both bot templates. [Live](.github/workflows/live.yml) runs daily against `https://mcp.stxapp.io` and checks that the four tools the skills and commands use are still there, read-only and titled. Run either locally with `sh tests/guard-prod.test.sh` and `node .github/scripts/live-check.mjs`.
+[CI](.github/workflows/ci.yml) validates the plugin, lints the Markdown, checks every link, tests the production guard ([`tests/guard-prod.test.sh`](tests/guard-prod.test.sh)) and compiles both bot templates. [Live](.github/workflows/live.yml) runs daily against `https://mcp.stxapp.io` and checks that the four tools the skills and commands use are still there, read-only and titled, and that `.mcp.json` carries `?src=claude-plugin`. It connects with `?src=internal-test`, so its own calls are not counted as plugin use. Run either locally with `sh tests/guard-prod.test.sh` and `node .github/scripts/live-check.mjs`.
 
 ## Regulatory notice
 

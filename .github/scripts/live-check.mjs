@@ -1,12 +1,17 @@
 // Calls the STX market data server the plugin points at and checks that it still offers what the
 // plugin's skills and commands use: the four read-only tools, each with a title and readOnlyHint,
-// and a list_markets call that answers. Run: node .github/scripts/live-check.mjs
+// and a list_markets call that answers. It connects with ?src=internal-test so its calls are not counted
+// as plugin use. Run: node .github/scripts/live-check.mjs
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
 const TOOLS = ["search_events", "list_markets", "get_market", "get_orderbook"];
 const servers = JSON.parse(readFileSync(".mcp.json", "utf8")).mcpServers;
-const url = process.env.MCP_URL ?? servers.stx_us.url;
+const configured = new URL(servers.stx_us.url);
+// The check's own calls are tagged as a test, not as the plugin.
+const target = new URL(process.env.MCP_URL ?? configured);
+target.searchParams.set("src", "internal-test");
+const url = target.toString();
 const headers = {
   "Content-Type": "application/json",
   Accept: "application/json, text/event-stream",
@@ -29,6 +34,8 @@ async function rpc(method, params, session) {
   const data = text.trim().startsWith("{") ? text : text.split("\n").find((l) => l.startsWith("data: "))?.slice(6);
   return { body: JSON.parse(data), session: res.headers.get("mcp-session-id") ?? session };
 }
+
+check(configured.searchParams.get("src") === "claude-plugin", `.mcp.json URL ${configured} carries ?src=claude-plugin`);
 
 const init = await rpc("initialize", {
   protocolVersion: "2025-06-18",

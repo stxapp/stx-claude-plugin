@@ -1,10 +1,10 @@
 {
   "name": "stxapp",
   "owner": {
-    "name": "STX",
+    "name": "XV Exchange, LLC",
     "url": "https://stxapp.io"
   },
-  "description": "STX plugins for Claude Code.",
+  "description": "STX Prediction Platform plugins for Claude Code, from XV Exchange, LLC.",
   "plugins": [
     {
       "name": "stx",
