@@ -6,6 +6,8 @@ user_agent = "Mozilla/5.0 (compatible; stx-claude-plugin-link-check)"
 exclude = [
   # Answers only MCP POST requests; the Live workflow checks it.
   "^https://mcp\\.stxapp\\.io/?$",
+  # The stxapp.io and demo.stxapp.io firewalls refuse requests from CI runners (403); checked by hand before each release.
+  "^https://(demo\\.)?stxapp\\.io",
   # npm refuses automated requests.
   "^https://www\\.npmjs\\.com/",
   # Placeholders in examples.
