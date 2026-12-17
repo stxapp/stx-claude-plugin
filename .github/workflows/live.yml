@@ -1,0 +1,31 @@
+name: Live
+
+# Calls the STX market data server the plugin points at (.mcp.json) and checks that it still offers
+# what the skills and commands use: the four read-only tools, each with a title and readOnlyHint,
+# no others, and a list_markets call that answers. Catches drift between the server and the plugin.
+# Public data only: no secrets.
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  mcp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node .github/scripts/live-check.mjs

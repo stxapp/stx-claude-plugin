@@ -19,9 +19,10 @@ The bot picks a market (or takes `--market <id>`), streams its order book, the u
 2. **Copy the template.** Read the template files and write them into the folder unchanged. Add a short `README.md` there with the run commands and a `.gitignore` that ignores `.venv/`, `node_modules/`, `*.pem` and `.env`.
 3. **Install.** Python: create a virtual environment in the folder and install `requirements.txt` into it. TypeScript: `npm install` in the folder. Use the versions the template pins.
 4. **Credentials.** The bot needs a US demo API key with **Read/Write** access. Never ask the user to paste a private key into the chat, and never read, print or copy a `.pem` file or the private key yourself. Tell the user to:
-   - register at https://demo.stxapp.io, verify their email, and open **My Profile > API Keys > Create key** with Read/Write;
+   - register at <https://demo.stxapp.io>, verify their email, and open **My Profile > API Keys > Create key** with Read/Write;
    - save the private key to `~/.stx/demo.pem` and run `chmod 600 ~/.stx/demo.pem`;
    - add a profile to `~/.stx/credentials`:
+
      ```ini
      [demo]
      region   = us
@@ -29,15 +30,16 @@ The bot picks a market (or takes `--market <id>`), streams its order book, the u
      key_id   = <their key id>
      key_file = ~/.stx/demo.pem
      ```
-   If `~/.stx/credentials` already exists, you may list its section names (`grep '^\[' ~/.stx/credentials`) to pick a profile, but read nothing else from it. Details: https://docs.stxapp.io/quick-start/ and the SDK authentication pages.
+
+   If `~/.stx/credentials` already exists, you may list its section names (`grep '^\[' ~/.stx/credentials`) to pick a profile, but read nothing else from it. Details: <https://docs.stxapp.io/quick-start/> and the SDK authentication pages.
 5. **Dry run.** Run the bot with `--dry-run --seconds 20` and the user's profile. It prints the exchange, the market, what a winning contract pays, and the quotes it would place. Fix setup problems before going further: a `401` is a wrong key, profile or exchange (or a clock more than 30 seconds off); a read-only key is refused for live quoting.
 6. **Live on demo.** With the user's go-ahead, run it for a short time (for example `--seconds 60`). It places post-only quotes, prints fills, and cancels its quotes on exit. Show the output.
-7. **Explain and hand over.** Summarize what the bot did, where the code is, how to run it, and the knobs above. Point to https://docs.stxapp.io/sdks/python/ or https://docs.stxapp.io/sdks/typescript/ for going further.
+7. **Explain and hand over.** Summarize what the bot did, where the code is, how to run it, and the knobs above. Point to <https://docs.stxapp.io/sdks/python/> or <https://docs.stxapp.io/sdks/typescript/> for going further.
 
 ## Rules
 
-- **Demo only by default.** The bot checks the host its SDK client actually resolved, and exits unless it is `demo.stxapp.io`, `demo.stxapp.ca` or a local server, or `--allow-prod` is passed. This plugin also has a hook that blocks shell commands pointing STX at production without that flag. Never add `--allow-prod`, `STX_ALLOW_PROD=1`, a production `--host` or `STX_ENV=production` on your own initiative, and never weaken or remove the check. Only if the user explicitly asks to run on production and to pass `--allow-prod`, remind them that production uses real money, needs a separate production account and key, and that the US production API host is not announced yet (see https://docs.stxapp.io/environments/), then let them run the command themselves.
+- **Demo only by default.** The bot checks the host its SDK client actually resolved, and exits unless it is `demo.stxapp.io`, `demo.stxapp.ca` or a local server, or `--allow-prod` is passed. This plugin also has a hook that blocks shell commands pointing STX at production without that flag. Never add `--allow-prod`, `STX_ALLOW_PROD=1`, a production `--host` or `STX_ENV=production` on your own initiative, and never weaken or remove the check. Only if the user explicitly asks to run on production and to pass `--allow-prod`, remind them that production uses real money, needs a separate production account and key, and that the US production API host is not announced yet (see <https://docs.stxapp.io/environments/>), then let them run the command themselves.
 - **Market ids.** The STX market data tools (the MCP server) read US production. Their market ids do not exist on demo. Let the bot pick a demo market, or find one on demo with the SDK.
 - **Keep the safety features** unless the user asks otherwise: `post_only` quotes, `cancel_on_disconnect` with the orders channel armed, `good_till_start` expiration, the position limit, cancelling its own quotes on exit, and money as strings or `Decimal` (whole cents in TypeScript), never floats. If you change pricing logic, read `max_price` from the market; never assume $1.
 - **No investment advice.** This is a starting point for developers, not a strategy. Do not claim it will make money or recommend markets to trade.
-- **Do not invent API surface.** For anything beyond the template, check the SDK guides at https://docs.stxapp.io/sdks/ and the API reference at https://docs.stxapp.io/api/rest/.
+- **Do not invent API surface.** For anything beyond the template, check the SDK guides at <https://docs.stxapp.io/sdks/> and the API reference at <https://docs.stxapp.io/api/rest/>.

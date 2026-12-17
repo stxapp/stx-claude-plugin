@@ -28,6 +28,7 @@ Call `get_market` for the terms and `get_orderbook` for the book. Keep prices as
 **Price as an implied chance.** A winning contract pays the market's `max_price`, and a losing one pays nothing. Implied chance = price / `max_price`. On a market with `max_price` `"1.0000"`, a price of `"0.4450"` is 44.5 cents and a 44.5% implied chance. `max_price` belongs to each market (older markets pay `"100.0000"`), so read it every time and never assume $1.
 
 **Bid, offer and spread.**
+
 - Best bid: the highest price someone will pay now. Best offer: the lowest price someone will sell at now.
 - Spread = best offer minus best bid. Give it in cents and in points of implied chance. A 1 cent spread on a $1 contract is tight; 10 cents or more means the price is only a loose guide.
 - Midpoint = (best bid + best offer) / 2. The tools' `price` field is this midpoint when both sides exist, otherwise the last traded price, and null when there is neither.

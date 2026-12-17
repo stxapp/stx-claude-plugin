@@ -1,0 +1,68 @@
+name: CI
+
+# Offline checks: the plugin validates as Claude Code and the plugin directory read it, the Markdown
+# is clean, every link in it resolves, the production guard blocks what it should, and the bot
+# templates compile. No API key and no calls to an exchange.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate the plugin
+        run: npx -y @anthropic-ai/claude-code@2.1.352 plugin validate . --profile directory --strict
+      - name: Check JSON files parse
+        run: for f in .claude-plugin/plugin.json .claude-plugin/marketplace.json .mcp.json hooks/hooks.json; do node -e "JSON.parse(require('fs').readFileSync('$f','utf8'))" && echo "ok $f"; done
+      - name: Production guard
+        run: sh tests/guard-prod.test.sh
+
+  markdown:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npx -y markdownlint-cli2@0.24.2 "**/*.md"
+
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          args: --config lychee.toml --no-progress README.md skills/**/*.md commands/*.md agents/*.md
+          fail: true
+
+  templates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Python template installs and compiles
+        working-directory: templates/python
+        run: |
+          pip install -r requirements.txt
+          python -m py_compile stx_quoter.py
+          python stx_quoter.py --help
+      - name: TypeScript template installs and typechecks
+        working-directory: templates/typescript
+        run: |
+          npm install --no-audit --no-fund
+          npx -y -p typescript@5.9.3 -p @types/node@22 tsc --noEmit --strict --module nodenext --target es2022 --skipLibCheck --types node stx_quoter.ts

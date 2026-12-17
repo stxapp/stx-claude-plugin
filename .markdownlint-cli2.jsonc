@@ -1,0 +1,10 @@
+{
+  // One line per paragraph, so no line-length limit. Tables and inline HTML are fine.
+  "config": {
+    "default": true,
+    "MD013": false,
+    "MD033": false,
+    "MD041": false
+  },
+  "ignores": ["node_modules/**", ".venv/**"]
+}

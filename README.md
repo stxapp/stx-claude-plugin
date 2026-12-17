@@ -1,5 +1,7 @@
 # STX plugin for Claude
 
+[![Live](https://github.com/stxapp/stx-claude-plugin/actions/workflows/live.yml/badge.svg)](https://github.com/stxapp/stx-claude-plugin/actions/workflows/live.yml) [![CI](https://github.com/stxapp/stx-claude-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/stxapp/stx-claude-plugin/actions/workflows/ci.yml)
+
 Bring the [STX Prediction Platform](https://stxapp.io) into Claude. Ask about live markets, order books and how a market settles, get prices explained as implied chances, and build on the STX API with the official SDKs, starting from a working quoting bot on the STX demo exchange.
 
 Market data is read-only and needs no STX account or sign-in. Nothing in this plugin can see an STX account, place an order or move money on your behalf; the bot starter only trades on the demo exchange with test funds, using an API key you create.
@@ -24,7 +26,7 @@ Skills and the market data tools work in Claude chat, Cowork and Claude Code. Th
 
 **Claude Code:**
 
-```
+```text
 /plugin marketplace add stxapp/stx-claude-plugin
 /plugin install stx@stxapp
 ```
@@ -69,6 +71,10 @@ STX's privacy policy covers data handled by STX services, including the market d
 - [SDKs](https://docs.stxapp.io/sdks/)
 - [Help Center](https://help.stxapp.io/) and [contact](https://help.stxapp.io/contact/)
 - [Terms of use](https://stxapp.io/legal/terms-of-use) and [privacy policy](https://stxapp.io/legal/privacy-policy)
+
+## Development
+
+[CI](.github/workflows/ci.yml) validates the plugin, lints the Markdown, checks every link, tests the production guard ([`tests/guard-prod.test.sh`](tests/guard-prod.test.sh)) and compiles both bot templates. [Live](.github/workflows/live.yml) runs daily against `https://mcp.stxapp.io` and checks that the four tools the skills and commands use are still there, read-only and titled. Run either locally with `sh tests/guard-prod.test.sh` and `node .github/scripts/live-check.mjs`.
 
 ## Regulatory notice
 
