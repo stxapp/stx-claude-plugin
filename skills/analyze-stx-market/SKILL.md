@@ -1,6 +1,6 @@
 ---
 name: analyze-stx-market
-description: Read and explain a market on the STX Prediction Platform using the STX market data tools. Use when someone asks about an STX market, game, team or price, what a price means as a chance, the spread or depth of an order book, recent trades, or how a market settles.
+description: Read and explain a market on the STX Prediction Platform using the STX market data tools. Use when someone asks about an STX market, game, team or price, what a price means as a chance, the spread or depth of an order book, recent trades, or how a market settles. Also use when someone asks Claude to buy, sell, bet on or place an order on an STX market.
 ---
 
 # Analyze an STX market
