@@ -13,4 +13,4 @@ Use the STX market data tools (`search_events`, `list_markets`) and follow the a
 4. Show at most 20 markets, earliest event first, in one table: event, start time (UTC, plus the user's local time if known), the market's `question`, best bid, best offer, implied chance (price / `max_price`, as a percentage range from bid to offer), and `market_id`. Write "-" for an empty side. If there are more, say how many and offer the next page.
 5. If nothing is open, say so plainly and suggest a broader search.
 
-Keep it factual: no recommendations on what to trade. Mention that `/stx-book <market>` shows the full order book for one of them.
+Keep it factual: no recommendations on what to trade. Mention that `/stx:stx-book <market>` shows the full order book for one of them.

@@ -65,4 +65,5 @@ jobs:
         working-directory: templates/typescript
         run: |
           npm install --no-audit --no-fund
-          npx -y -p typescript@5.9.3 -p @types/node@22 tsc --noEmit --strict --module nodenext --target es2022 --skipLibCheck --types node stx_quoter.ts
+          npm install --no-save --no-audit --no-fund typescript@5.9.3 @types/node@22
+          npx tsc --noEmit --strict --module nodenext --target es2022 --skipLibCheck stx_quoter.ts

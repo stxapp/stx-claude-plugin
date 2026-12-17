@@ -66,6 +66,6 @@ Runnable examples: [stx-python-demo](https://github.com/stxapp/stx-python-demo),
 
 ## Going to production
 
-Exercise the integration end to end on demo first. Production is real money: it needs its own account and key, and a deliberate switch of environment. Do not point code at production on someone's behalf without their explicit instruction. STX is operated by XV Exchange, LLC, a CFTC-regulated Designated Contract Market, with clearing by XV Clearing, LLC; trading involves substantial risk of loss. Use of the API is subject to the [STX terms of use](https://stxapp.io/legal/terms-of-use) and [privacy policy](https://stxapp.io/legal/privacy-policy).
+Exercise the integration end to end on demo first. Production is real money: it needs its own account and key, and a deliberate switch of environment. Do not point code at production on someone's behalf without their explicit instruction, never place a real-money order for someone, and never ask anyone to paste an API key or private key into the conversation. STX is operated by XV Exchange, LLC, a CFTC-regulated Designated Contract Market, with clearing by XV Clearing, LLC; trading involves substantial risk of loss. Use of the API is subject to the [STX terms of use](https://stxapp.io/legal/terms-of-use) and [privacy policy](https://stxapp.io/legal/privacy-policy).
 
 Help: [Support](https://docs.stxapp.io/support/), including the developer Discord.

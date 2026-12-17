@@ -13,12 +13,12 @@ Market data is read-only and needs no STX account or sign-in. Nothing in this pl
 | MCP server | `stx_us` | Connects Claude to the STX market data server at `https://mcp.stxapp.io` (US markets, read-only, no sign-in): `search_events`, `list_markets`, `get_market`, `get_orderbook`. The same server as the STX connector in Claude's directory. |
 | Skill | `analyze-stx-market` | Reads a market with those tools and explains it: price as an implied chance using the market's `max_price`, spread, depth, recent trades and settlement terms. Never gives investment advice. |
 | Skill | `build-on-stx-api` | Helps you write correct code against the STX API: official SDKs, API keys and request signing, environments, the order lifecycle, WebSocket fills and order books, rate limits, and prices in dollars per contract. Links to [docs.stxapp.io](https://docs.stxapp.io) for everything else. |
-| Command | `/stx-markets <sport, league or team>` | Lists open markets with best bid, best offer and implied chance. |
-| Command | `/stx-book <market>` | Shows one market's order book ladder, spread, recent trades and how it settles. |
+| Command | `/stx:stx-markets <sport, league or team>` | Lists open markets with best bid, best offer and implied chance. |
+| Command | `/stx:stx-book <market>` | Shows one market's order book ladder, spread, recent trades and how it settles. |
 | Agent | `stx-bot-starter` | Scaffolds a minimal two-sided quoting bot with the Python or TypeScript SDK, set up for the US demo exchange, and runs it there. |
 | Hook | `PreToolUse` on Bash | Blocks a shell command that points an STX SDK or the bot at a production exchange unless the command carries `--allow-prod`. |
 
-Skills and the market data tools work in Claude chat, Cowork and Claude Code. The agent and the hook run in Claude Code and Cowork.
+Commands carry the plugin's `stx:` prefix. In Claude chat they load as skills that Claude applies when a request fits. Skills and the market data tools work in Claude chat, Cowork and Claude Code. The agent and the hook run in Claude Code and Cowork.
 
 ## Install
 
@@ -38,8 +38,8 @@ Run `/mcp` to check that `plugin:stx:stx_us` is connected. If you have already a
 ## Try it
 
 - "What NBA markets are open on STX tonight?"
-- `/stx-markets NHL`
-- `/stx-book Will the Indiana Pacers defeat the Portland Trail Blazers?`
+- `/stx:stx-markets NHL`
+- `/stx:stx-book Will the Indiana Pacers defeat the Portland Trail Blazers?`
 - "What does a price of 0.44 mean on that market, and what would 100 contracts cost at the offer?"
 - "How do I sign requests to the STX API in Go?"
 - "Set up a quoting bot on STX demo in Python" (uses the `stx-bot-starter` agent)
